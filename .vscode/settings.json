@@ -1,0 +1,21 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.buildType": "Release",
+  "cmake.configureSettings": {
+    "DOLFINX_DIR": "/usr/local/dolfinx-real/lib/cmake/dolfinx",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+  },
+  "cmake.environment": {
+    "PETSC_DIR": "/usr/local/petsc",
+    "PETSC_ARCH": "linux-gnu-real64-32",
+    "PKG_CONFIG_PATH": "/usr/local/petsc/linux-gnu-real64-32/lib/pkgconfig:${env:PKG_CONFIG_PATH}"
+  },
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.cppStandard": "c++20",
+  "C_Cpp.default.compilerPath": "/usr/bin/g++",
+  "files.associations": {
+    "*.h": "cpp"
+  }
+}

@@ -1,0 +1,5 @@
+level,target_h,total_dofs,free_dofs,iterations,residual,assembly_time_seconds,solve_time_seconds,boundary_max,solver,preconditioner,converged
+h020,0.2,143,79,25,2.831816388697667e-11,0.001477679,8.9212e-05,0,CG,Jacobi,1
+h010,0.1,408,282,47,3.525604770132952e-11,0.000502238,0.000156062,0,CG,Jacobi,1
+h005,0.05,1367,1115,85,3.457910018550686e-11,0.001216598,0.000690397,0,CG,Jacobi,1
+h0025,0.025,4919,4415,163,1.762171052222771e-11,0.003750746,0.00510334,0,CG,Jacobi,1

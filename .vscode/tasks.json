@@ -1,0 +1,141 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Generar todas las mallas (C++)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/generate_mesh.sh",
+      "args": ["all"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Configurar CMake",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "export PETSC_DIR=/usr/local/petsc PETSC_ARCH=linux-gnu-real64-32; export PKG_CONFIG_PATH=\"$PETSC_DIR/$PETSC_ARCH/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}\"; cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDOLFINX_DIR=/usr/local/dolfinx-real/lib/cmake/dolfinx"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Compilar",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/build.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "4. Verificar entorno",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--environment"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Validar una malla (h=0.10)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--mesh", "mesh/generated/annulus_h010.xdmf", "0.10"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "6. Validar todas las mallas",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--all"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "7. Validar todas con 2 procesos MPI",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["2", "--all"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "8. Generar, compilar y validar",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "3. Compilar",
+        "1. Generar todas las mallas (C++)",
+        "6. Validar todas las mallas"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "9. Limpiar compilación",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "build", "--target", "clean"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "10. Ensamblar KU=F (h=0.10)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--assemble", "mesh/generated/annulus_h010.xdmf"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "11. Resolver y calcular errores (h=0.10)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--solve", "mesh/generated/annulus_h010.xdmf"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "12. Exportar visualización (h=0.10)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/export_results.sh",
+      "args": ["h010"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "13. Exportar las cuatro mallas",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/export_results.sh",
+      "args": ["all"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "14. Generar todas las figuras (Matplotlib)",
+      "type": "shell",
+      "command": "${workspaceFolder}/postprocessing/generate_all.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "15. Estudio de convergencia",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--convergence"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "16. Validación de la malla manual",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run.sh",
+      "args": ["--manual-validation"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "17. Experimento personalizado (h=0.075)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run_experiment.sh",
+      "args": ["0.075"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Poisson Annular FEM - FEniCSx",
+  "image": "dolfinx/dolfinx:stable",
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "remoteUser": "root",
+  "containerEnv": {
+    "PETSC_DIR": "/usr/local/petsc",
+    "PETSC_ARCH": "linux-gnu-real64-32",
+    "PKG_CONFIG_PATH": "/usr/local/petsc/linux-gnu-real64-32/lib/pkgconfig"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "C_Cpp.default.compileCommands": "/workspace/build/compile_commands.json"
+      }
+    }
+  }
+}

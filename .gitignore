@@ -1,0 +1,66 @@
+# CMake y compilación C/C++
+build/*
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Resultados de simulación (se conserva el directorio)
+results/*
+!results/.gitkeep
+!results/mesh_statistics.csv
+*.xdmf
+*.h5
+*.bp
+*.vtu
+*.pvtu
+*.pvd
+
+# Mallas generadas
+mesh/*.msh
+mesh/*.xdmf
+mesh/*.h5
+mesh/generated/*
+!mesh/generated/.gitkeep
+mesh/cpp_generated/
+mesh/experiments/
+
+# Documentación de estudio todavía incompleta
+docs/study/
+
+# Entornos y cachés de Python
+.venv*/
+__pycache__/
+*.pyc
+
+# Editores y sistema operativo
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Docker y registros locales
+*.log
+.env
+docker-compose.override.yml
+
+
+# Resultados seleccionados para el informe académico
+!results/report/
+results/report/*
+!results/report/*.csv
+!results/report/*.md
+!results/report/*.tex
+!results/report/figures_selected/
+results/report/figures_selected/*
+!results/report/figures_selected/*.pdf
+!results/report/figures_selected/README.md

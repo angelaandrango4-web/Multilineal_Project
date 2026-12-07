@@ -1,0 +1,113 @@
+% Tablas generadas a partir de resultados reales de Poisson_Annular_FEM.
+% Paquetes requeridos en el preámbulo:
+% \usepackage{booktabs}
+% \usepackage{siunitx}
+% \usepackage{array}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Características de las mallas anulares generadas en C++.}
+  \label{tab:mesh-characteristics}
+  \begin{tabular}{S[table-format=1.3]
+                  S[table-format=1.6]
+                  S[table-format=1.6]
+                  S[table-format=4.0]
+                  S[table-format=5.0]
+                  S[table-format=3.0]
+                  S[table-format=1.9]
+                  S[scientific-notation=true]}
+    \toprule
+    {$h$ objetivo} & {$h_{\min}$} & {$h_{\max}$} & {Vértices}
+      & {Triángulos} & {Facetas por borde} & {$|\Omega_h|$}
+      & {Error de área} \\
+    \midrule
+    0.200 & 0.051417 & 0.251987 & 143  & 222  & 32  & 2.341083864 & 1.5110626e-2 \\
+    0.100 & 0.029894 & 0.128666 & 408  & 690  & 63  & 2.352290376 & 3.9041144e-3 \\
+    0.050 & 0.014018 & 0.067009 & 1367 & 2482 & 126 & 2.355218097 & 9.7639272e-4 \\
+    0.025 & 0.007151 & 0.033573 & 4919 & 9334 & 252 & 2.355950369 & 2.4412094e-4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Errores y órdenes experimentales calculados con $h_{\max}$.}
+  \label{tab:convergence-results}
+  \begin{tabular}{S[table-format=1.3]
+                  S[scientific-notation=true]
+                  S[table-format=1.4]
+                  S[scientific-notation=true]
+                  S[table-format=1.4]
+                  S[scientific-notation=true]
+                  S[scientific-notation=true]}
+    \toprule
+    {$h$ objetivo} & {$\|e\|_{L^2}$} & {$p_{L^2}$}
+      & {$|e|_{H^1}$} & {$p_{H^1}$}
+      & {$\|e\|_{H^1}$} & {$\|e\|_{\infty,\mathrm{nodal}}$} \\
+    \midrule
+    0.200 & 2.180572e-2 & {--}   & 3.772416e-1 & {--}   & 3.778713e-1 & 9.042145e-3 \\
+    0.100 & 6.795190e-3 & 1.7346 & 2.165299e-1 & 0.8259 & 2.166365e-1 & 4.035139e-3 \\
+    0.050 & 1.555935e-3 & 2.2596 & 1.028899e-1 & 1.1405 & 1.029017e-1 & 8.311782e-4 \\
+    0.025 & 4.016533e-4 & 1.9595 & 5.262281e-2 & 0.9702 & 5.262435e-2 & 2.704744e-4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Rendimiento y diagnóstico del solver CG/Jacobi.}
+  \label{tab:solver-performance}
+  \begin{tabular}{S[table-format=1.3]
+                  S[table-format=4.0]
+                  S[table-format=3.0]
+                  S[scientific-notation=true]
+                  S[scientific-notation=true]
+                  S[scientific-notation=true]}
+    \toprule
+    {$h$ objetivo} & {DOFs libres} & {Iteraciones}
+      & {$\|F-KU\|_2$} & {$t_{\mathrm{ens}}$ (s)}
+      & {$t_{\mathrm{sol}}$ (s)} \\
+    \midrule
+    0.200 & 79   & 25  & 2.831816e-11 & 1.477679e-3 & 8.921200e-5 \\
+    0.100 & 282  & 47  & 3.525605e-11 & 5.022380e-4 & 1.560620e-4 \\
+    0.050 & 1115 & 85  & 3.457910e-11 & 1.216598e-3 & 6.903970e-4 \\
+    0.025 & 4415 & 163 & 1.762171e-11 & 3.750746e-3 & 5.103340e-3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparación del ejercicio manual de 12 nodos.}
+  \label{tab:manual-validation}
+  \begin{tabular}{lc}
+    \toprule
+    Magnitud & Norma de la diferencia \\
+    \midrule
+    $\|K_{\mathrm{comp}}-K_{\mathrm{manual}}\|_F$ & $0$ \\
+    $\|F_{\mathrm{comp}}-F_{\mathrm{manual}}\|_2$ & $2.99580265385\times10^{-16}$ \\
+    $\|U_{\mathrm{comp}}-U_{\mathrm{manual}}\|_2$ & $2.43480042510\times10^{-17}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados del experimento personalizado con $h=0.075$.}
+  \label{tab:custom-experiment}
+  \begin{tabular}{lr}
+    \toprule
+    Magnitud & Resultado \\
+    \midrule
+    Vértices / triángulos & $672/1176$ \\
+    $h_{\min}/h_{\max}$ & $0.0206649903/0.1006414282$ \\
+    Error absoluto de área & $2.19654221998\times10^{-3}$ \\
+    Error $L^2$ & $3.626897085589\times10^{-3}$ \\
+    Seminorma $H^1$ & $1.578830559013\times10^{-1}$ \\
+    Norma $H^1$ & $1.579247090332\times10^{-1}$ \\
+    Error nodal máximo & $2.055495847024\times10^{-3}$ \\
+    Residuo verdadero & $5.396944646243\times10^{-11}$ \\
+    Iteraciones CG & $59$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
