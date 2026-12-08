@@ -33,7 +33,6 @@ PoissonForms create_poisson_forms(const P1Space& p1)
   std::vector<std::int32_t> cells(cell_map->size_local());
   std::iota(cells.begin(), cells.end(), 0);
 
-  // Cuadratura Basix exacta para el integrando cúbico f*N_i.
   constexpr int quadrature_degree = 3;
   const auto rule = basix::quadrature::get_default_rule(
       basix::cell::type::triangle, quadrature_degree);
@@ -125,4 +124,4 @@ PoissonForms create_poisson_forms(const P1Space& p1)
   return {std::move(a), std::move(L)};
 }
 
-} // namespace poisson_fem
+}

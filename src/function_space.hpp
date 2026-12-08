@@ -18,4 +18,4 @@ struct P1Space
 P1Space create_p1_space(
     const std::shared_ptr<dolfinx::mesh::Mesh<double>>& mesh);
 
-} // namespace poisson_fem
+}

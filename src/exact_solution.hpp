@@ -25,4 +25,4 @@ NodalErrors compute_nodal_errors(
     const P1Space& p1,
     const dolfinx::fem::Function<PetscScalar>& numerical_solution);
 
-} // namespace poisson_fem
+}

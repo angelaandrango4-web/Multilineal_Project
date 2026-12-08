@@ -52,4 +52,4 @@ void print_statistics(const std::filesystem::path& xdmf_path,
 void write_statistics_csv(const std::filesystem::path& csv_path,
                           const std::vector<MeshStatistics>& statistics);
 
-} // namespace poisson_fem
+}

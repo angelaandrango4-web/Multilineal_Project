@@ -17,7 +17,7 @@ std::int64_t count_owned_dofs(const std::vector<std::int32_t>& dofs,
   MPI_Allreduce(&local, &global, 1, MPI_INT64_T, MPI_SUM, comm);
   return global;
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -65,4 +65,4 @@ BoundaryConditions create_homogeneous_boundary_conditions(
   return result;
 }
 
-} // namespace poisson_fem
+}

@@ -65,7 +65,7 @@ double l2_difference(const Vector4& a, const Vector4& b)
     squared += (a[i] - b[i]) * (a[i] - b[i]);
   return std::sqrt(squared);
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -200,4 +200,4 @@ void validate_manual_mesh(const std::filesystem::path& csv_path)
             << "CSV: " << csv_path << '\n';
 }
 
-} // namespace poisson_fem
+}

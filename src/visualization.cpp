@@ -94,7 +94,7 @@ std::pair<std::size_t, std::size_t> write_radial_profile(
   }
   return {number_of_points, evaluable};
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -149,4 +149,4 @@ ExportResult export_visualization_results(
   return {xdmf_path, profile_csv_path, total_points, evaluable_points};
 }
 
-} // namespace poisson_fem
+}

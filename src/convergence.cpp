@@ -107,7 +107,7 @@ struct Row
   double nodal_order = std::numeric_limits<double>::quiet_NaN();
   double geometry_order = std::numeric_limits<double>::quiet_NaN();
 };
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -245,4 +245,4 @@ void run_convergence_study(
   std::cout << "CSV de convergencia escrito en " << csv_path << '\n';
 }
 
-} // namespace poisson_fem
+}

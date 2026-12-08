@@ -52,4 +52,4 @@ NodalErrors compute_nodal_errors(
   return result;
 }
 
-} // namespace poisson_fem
+}

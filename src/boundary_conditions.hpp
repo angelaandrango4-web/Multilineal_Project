@@ -25,4 +25,4 @@ BoundaryConditions create_homogeneous_boundary_conditions(
     const P1Space& p1,
     const dolfinx::mesh::MeshTags<std::int32_t>& facet_tags);
 
-} // namespace poisson_fem
+}

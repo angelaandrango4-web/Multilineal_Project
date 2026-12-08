@@ -145,7 +145,7 @@ bool globally_connected(const dolfinx::mesh::Mesh<double>& mesh, MPI_Comm comm)
   MPI_Bcast(&connected, 1, MPI_INT, 0, comm);
   return connected == 1;
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -391,4 +391,4 @@ void write_statistics_csv(const std::filesystem::path& csv_path,
            << ',' << stats.relative_area_error_percent << '\n';
 }
 
-} // namespace poisson_fem
+}

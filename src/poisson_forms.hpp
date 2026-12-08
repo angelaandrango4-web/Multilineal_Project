@@ -16,4 +16,4 @@ struct PoissonForms
 
 PoissonForms create_poisson_forms(const P1Space& p1);
 
-} // namespace poisson_fem
+}

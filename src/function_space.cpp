@@ -32,4 +32,4 @@ P1Space create_p1_space(
   return {std::move(V), index_map->size_global() * dofmap->index_map_bs()};
 }
 
-} // namespace poisson_fem
+}
