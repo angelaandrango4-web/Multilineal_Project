@@ -19,4 +19,4 @@ struct GeneratedMeshInfo
 GeneratedMeshInfo generate_annulus_mesh_cpp(
     double target_h, const std::filesystem::path& output_stem, MPI_Comm comm);
 
-} // namespace poisson_fem
+}

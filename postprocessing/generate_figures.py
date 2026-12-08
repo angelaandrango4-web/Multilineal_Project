@@ -49,8 +49,6 @@ class ExportedData:
 
     @property
     def triangulation(self) -> mtri.Triangulation:
-        # Supplying triangles is essential: automatic Delaunay triangulation
-        # would connect nodes across the central hole.
         return mtri.Triangulation(
             self.coordinates[:, 0], self.coordinates[:, 1], self.triangles
         )

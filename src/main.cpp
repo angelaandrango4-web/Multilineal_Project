@@ -71,7 +71,7 @@ std::string result_level_from_stem(const std::string& stem)
   const std::size_t h_position = stem.rfind('h');
   return h_position == std::string::npos ? stem : stem.substr(h_position);
 }
-} // namespace
+}
 
 int main(int argc, char* argv[])
 {
@@ -81,8 +81,6 @@ int main(int argc, char* argv[])
     return 1;
   }
 
-  // PETSc no debe interpretar las opciones propias de este programa
-  // (--mesh, --all); MPI ya fue inicializado explícitamente.
   const PetscErrorCode petsc_error = PetscInitializeNoArguments();
   if (petsc_error != PETSC_SUCCESS)
   {

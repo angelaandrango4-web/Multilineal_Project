@@ -18,7 +18,7 @@ void check_petsc(PetscErrorCode code, const char* operation)
     throw std::runtime_error(std::string("PETSc falló en ") + operation
                              + " con código " + std::to_string(code));
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -116,4 +116,4 @@ SolverResult solve_poisson_system(AssembledSystem& system,
   return result;
 }
 
-} // namespace poisson_fem
+}

@@ -20,4 +20,4 @@ void run_convergence_study(
     const std::array<ConvergenceLevel, 4>& levels,
     const std::filesystem::path& csv_path, MPI_Comm comm);
 
-} // namespace poisson_fem
+}

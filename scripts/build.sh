@@ -44,8 +44,6 @@ cmake -S "${project_dir}" -B "${build_dir}" \
 printf "Compilando...\n"
 cmake --build "${build_dir}" --parallel
 
-# La imagen se usa normalmente como root. En un bind mount, devolvemos los
-# artefactos al dueño del proyecto para que Ubuntu pueda editarlos y borrarlos.
 if (( EUID == 0 )); then
   project_owner="$(stat -c '%u:%g' "${project_dir}")"
   chown -R "${project_owner}" "${build_dir}"

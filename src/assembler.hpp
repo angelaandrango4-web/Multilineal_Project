@@ -44,4 +44,4 @@ AssembledSystem assemble_poisson_system(
     const std::optional<std::filesystem::path>& reference_prefix
     = std::nullopt);
 
-} // namespace poisson_fem
+}

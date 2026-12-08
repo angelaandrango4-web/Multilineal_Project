@@ -21,4 +21,4 @@ ErrorNorms compute_error_norms(
     const dolfinx::fem::Function<PetscScalar>& numerical_solution,
     int quadrature_degree = 8);
 
-} // namespace poisson_fem
+}

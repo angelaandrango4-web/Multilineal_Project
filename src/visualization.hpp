@@ -28,4 +28,4 @@ ExportResult export_visualization_results(
     const std::filesystem::path& profile_csv_path,
     std::size_t profile_points = 201);
 
-} // namespace poisson_fem
+}

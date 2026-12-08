@@ -55,7 +55,7 @@ std::pair<int, int> classify_boundary_curves(const gmsh::vectorpair& curves)
     throw std::runtime_error("Gmsh no identificó las dos circunferencias.");
   return {inner_curve, outer_curve};
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -216,4 +216,4 @@ GeneratedMeshInfo generate_annulus_mesh_cpp(
           static_cast<std::int64_t>(outer_facets.size())};
 }
 
-} // namespace poisson_fem
+}

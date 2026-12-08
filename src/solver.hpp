@@ -30,4 +30,4 @@ SolverResult solve_poisson_system(AssembledSystem& system,
                                   const P1Space& p1,
                                   const BoundaryConditions& bcs);
 
-} // namespace poisson_fem
+}

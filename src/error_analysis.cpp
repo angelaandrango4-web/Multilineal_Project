@@ -132,4 +132,4 @@ ErrorNorms compute_error_norms(
   return result;
 }
 
-} // namespace poisson_fem
+}

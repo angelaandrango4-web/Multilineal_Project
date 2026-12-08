@@ -83,7 +83,7 @@ std::pair<double, double> compare_with_reference(
   VecDestroy(&reference_vector);
   return {matrix_norm, vector_norm};
 }
-} // namespace
+}
 
 namespace poisson_fem
 {
@@ -168,4 +168,4 @@ AssembledSystem assemble_poisson_system(
   return {std::move(A), std::move(b), result};
 }
 
-} // namespace poisson_fem
+}

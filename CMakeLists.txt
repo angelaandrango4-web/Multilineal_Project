@@ -15,7 +15,6 @@ endif()
 find_package(MPI REQUIRED COMPONENTS CXX)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(PETSC REQUIRED IMPORTED_TARGET PETSc)
-# Desactivar la búsqueda opcional de intérprete; Basix se localiza con CMake.
 set(CMAKE_DISABLE_FIND_PACKAGE_Python3 TRUE)
 find_package(DOLFINX 0.11 CONFIG REQUIRED)
 find_package(gmsh CONFIG REQUIRED)
