@@ -1,9 +1,9 @@
 # Índice selectivo de figuras
 
-Las diez figuras prioritarias también están copiadas, con nombres numerados,
+Las nueve figuras prioritarias también están copiadas, con nombres numerados,
 en `results/report/figures_selected/`.
 
-Se seleccionan figuras representativas de las 51 disponibles. Cada figura
+Se seleccionan figuras representativas de las 26 disponibles. Cada figura
 existe en PNG (300 DPI) y PDF. Las rutas indicadas son relativas a la raíz del
 proyecto.
 
@@ -14,9 +14,7 @@ proyecto.
 | Malla de referencia | `results/figures/h010/mesh.pdf` | Malla h=0.10, 408 vértices y 690 triángulos. |
 | Malla más fina | `results/figures/h0025/mesh.pdf` | Malla h=0.025, 4919 vértices y 9334 triángulos. |
 | Comparación de campos | `results/figures/h010/solution_comparison_2d.pdf` | Solución FEM y exacta interpolada P1 con escala común. |
-| Solución numérica 3D | `results/figures/h010/solution_numerical_3d.pdf` | Superficie P1 numérica con conectividad original. |
 | Error nodal 2D | `results/figures/h010/absolute_nodal_error_2d.pdf` | Interpolación P1 del error absoluto nodal; no es el error continuo. |
-| Error nodal 3D fino | `results/figures/h0025/absolute_nodal_error_3d.pdf` | Distribución del error nodal en la malla más fina. |
 | Perfil radial | `results/figures/h010/radial_profile.pdf` | Comparación numérica/analítica en y=0 y error absoluto. |
 | Convergencia conjunta | `results/figures/convergence/combined_convergence.pdf` | L2 y H1 con referencias O(h²) y O(h). |
 | Convergencia L2 | `results/figures/convergence/l2_convergence.pdf` | Error L2 frente a h máximo real. |

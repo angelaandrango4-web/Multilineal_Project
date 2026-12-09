@@ -224,27 +224,6 @@ def compare_2d(data: ExportedData, solution_norm: Normalize,
     save_figure(fig, output_stem, dpi)
 
 
-def surface_3d(data: ExportedData, values: np.ndarray, title: str,
-               z_label: str, cmap: str, norm: Normalize,
-               z_limits: tuple[float, float], output_stem: Path,
-               dpi: int) -> None:
-    fig = plt.figure(figsize=(8.2, 6.5), constrained_layout=True)
-    ax = fig.add_subplot(111, projection="3d")
-    surface = ax.plot_trisurf(data.triangulation, values, cmap=cmap, norm=norm,
-                              linewidth=0.08, antialiased=True)
-    ax.set_xlim(-1.06, 1.06)
-    ax.set_ylim(-1.06, 1.06)
-    ax.set_zlim(*z_limits)
-    ax.set_xlabel(r"$x$")
-    ax.set_ylabel(r"$y$")
-    ax.set_zlabel(z_label)
-    ax.set_box_aspect((1, 1, 0.55))
-    ax.view_init(elev=28, azim=-58)
-    ax.set_title(title)
-    fig.colorbar(surface, ax=ax, shrink=0.68, pad=0.10, label=z_label)
-    save_figure(fig, output_stem, dpi)
-
-
 def plot_profile(data: ExportedData, output_stem: Path, dpi: int) -> None:
     profile = data.profile
     valid = np.isfinite(profile["u_numerical"])
@@ -336,30 +315,12 @@ def generate_level_figures(data: ExportedData, output_root: Path, dpi: int,
                            solution_norm: Normalize, error_norm: Normalize) -> None:
     level_root = output_root / data.level
     label = level_label(data.level)
-    color_2d(data, data.numerical, rf"Numerical P1 solution $u_h$ ({label})",
-             r"$u_h$", SOLUTION_CMAP, solution_norm,
-             level_root / "solution_numerical_2d", dpi)
-    color_2d(data, data.exact_p1, rf"Nodal P1 interpolant $I_hu$ ({label})",
-             r"$I_hu$", SOLUTION_CMAP, solution_norm,
-             level_root / "solution_exact_p1_2d", dpi)
     compare_2d(data, solution_norm, level_root / "solution_comparison_2d", dpi)
     color_2d(data, data.absolute_error,
              rf"Interpolated nodal absolute error ({label})",
              r"$I_h|u-u_h|$", ERROR_CMAP, error_norm,
              level_root / "absolute_nodal_error_2d", dpi)
 
-    solution_limits = (solution_norm.vmin, solution_norm.vmax)
-    error_limits = (0.0, error_norm.vmax)
-    surface_3d(data, data.numerical, rf"Numerical P1 solution $u_h$ ({label})",
-               r"$u_h$", SOLUTION_CMAP, solution_norm, solution_limits,
-               level_root / "solution_numerical_3d", dpi)
-    surface_3d(data, data.exact_p1, rf"Nodal P1 interpolant $I_hu$ ({label})",
-               r"$I_hu$", SOLUTION_CMAP, solution_norm, solution_limits,
-               level_root / "solution_exact_p1_3d", dpi)
-    surface_3d(data, data.absolute_error,
-               rf"Interpolated nodal absolute error ({label})",
-               r"$I_h|u-u_h|$", ERROR_CMAP, error_norm, error_limits,
-               level_root / "absolute_nodal_error_3d", dpi)
     plot_profile(data, level_root / "radial_profile", dpi)
 
 

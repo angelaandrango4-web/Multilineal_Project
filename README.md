@@ -261,15 +261,13 @@ El backend es `Agg`; no requiere interfaz gráfica. Cada figura se guarda en
 PNG a 300 DPI y PDF vectorial. Para cada refinamiento se generan:
 
 - malla triangular;
-- solución numérica 2D y 3D;
-- interpolante nodal P1 de la exacta en 2D y 3D;
 - comparación 2D con escala común;
-- error nodal interpolado 2D y 3D con escala independiente;
+- error nodal interpolado 2D con escala independiente;
 - perfil radial numérico/analítico y su error.
 
 Además se generan la geometría del anillo y una comparación 2×2 de las cuatro
 mallas. Las escalas de solución y error se calculan globalmente sobre los
-cuatro refinamientos, y las vistas 3D comparten límites y cámara.
+cuatro refinamientos.
 
 El nombre “interpolated nodal error” es deliberado: el campo representado se
 obtiene de errores en nodos y no debe confundirse con el error continuo usado
